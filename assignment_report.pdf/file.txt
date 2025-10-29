@@ -1,0 +1,71 @@
+. Theoretical Analysis (30%)
+Q1 — How AI-driven code generation tools reduce development time; limitations
+
+How they reduce time
+
+Auto-complete boilerplate and routine code (e.g., getters/setters, tests, CRUD endpoints) so developers spend less time on repetitive work.
+
+Provide context-aware suggestions: scaffolding, function signatures, and small refactors which speed up implementation.
+
+Improve onboarding/productivity by helping new engineers produce working prototypes faster.
+
+Suggest tests, docstrings, and example usage, reducing time spent writing documentation.
+
+Limitations
+
+Hallucinations: may suggest incorrect APIs or insecure code.
+
+Lack of domain knowledge: suggestions can be syntactically correct but semantically wrong for the project.
+
+Overreliance: developers may accept suboptimal or non-idiomatic patterns.
+
+Licensing and provenance issues: suggested code can inadvertently reproduce licensed snippets.
+
+Security: may introduce vulnerabilities (unsanitized inputs, insecure defaults).
+
+Context boundaries: long or distributed context (multiple files) limits accuracy.
+
+Q2 — Supervised vs Unsupervised learning in automated bug detection
+
+Supervised
+
+Uses labeled examples: code annotated with "buggy" vs "clean", or bug types.
+
+Models: classifiers (e.g., Random Forest, transformer classifiers).
+
+Strengths: direct mapping to actionable labels, easier to measure performance (precision/recall).
+
+Weaknesses: requires curated labeled data; rare bug classes underrepresented.
+
+Unsupervised
+
+Uses unlabeled code: anomaly detection, clustering of code patterns, detection of outliers in AST / static features.
+
+Models: autoencoders, one-class SVM, clustering, language models for perplexity.
+
+Strengths: finds novel/unknown bug types and patterns without labels; scalable to large corpora.
+
+Weaknesses: higher false positive rate; mapping anomaly → bug requires human verification.
+
+In practice: hybrid approaches are common — use unsupervised detection to surface candidates and supervised models to classify/refine.
+
+Q3 — Why bias mitigation is critical for UX personalization
+
+Personalization models learn from historic user data; if historical exposures were biased (e.g., certain groups underrepresented), the model will reinforce and amplify those biases.
+
+Biased personalization can lead to unfair allocation of features, degraded user experience for marginalized groups, and legal/ethical risks.
+
+Bias mitigation ensures equitable access to features, avoids discriminatory treatment, and preserves user trust, which is especially important at product scale.
+
+Case Study: AI in DevOps: Automating Deployment Pipelines — how AIOps improves deployment efficiency (2 examples)
+
+General mechanism: AIOps applies ML/automation to operations to reduce manual toil, predict failures, and automate routine deployment decisions.
+
+Example 1 — Automated Rollback & Canary Decisions
+
+AIOps monitors metrics (error rate, latency) in near real-time and triggers canary promotion or rollback automatically based on learned thresholds and historical behavior, reducing mean time to recovery (MTTR).
+
+Example 2 — Resource Autoscaling and CI/CD Optimization
+
+AIOps predicts traffic patterns and optimizes resource allocation prior to release, and recommends optimal CI pipeline stages to run (fast vs full tests) based on change impact, thereby reducing pipeline runtime and cost.
+

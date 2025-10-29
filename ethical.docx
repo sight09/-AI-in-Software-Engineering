@@ -1,0 +1,52 @@
+Ethical Reflection (10%)
+
+Potential biases in the dataset
+
+Underrepresentation: Some teams or issue types may be underrepresented — the model will underperform on those groups.
+
+Proxy attributes: Features may correlate with sensitive attributes (e.g., team seniority) that lead to biased priority assignments.
+
+Labeling bias: Historical prioritization decisions could reflect human biases: some teams' issues might be historically deprioritized.
+
+Sampling bias: If dataset collects issues only from certain modules or times, results won't generalize.
+
+How IBM AI Fairness 360 (AIF360) could help
+
+Metrics: Use AIF360 to compute fairness metrics (statistical parity, disparate impact) across groups (e.g., team, module).
+
+Pre-processing: Apply reweighting or re-sampling to reduce imbalance before training.
+
+In-processing: Use adversarial debiasing or fairness-constrained classifiers to optimize performance subject to fairness constraints.
+
+Post-processing: Calibrate outputs using equalized odds post-processing to adjust predicted class probabilities to meet fairness definitions.
+
+Audit pipeline: incorporate AIF360 checks into CI to detect regressions in fairness after model updates.
+
+Practical step: identify protected or sensitive groups (teams, geographies), compute metrics per group, and use mitigation strategies iteratively while monitoring accuracy-fairness trade-offs.
+
+Bonus Task — Innovation Challenge (Extra 10%)
+Proposal: AutoDoc — Contextual Automated Documentation Generator for Microservices
+
+Purpose: Automatically generate and maintain developer-facing docs (API reference, sequence diagrams, endpoint examples) for microservices from code + runtime traces.
+
+Workflow
+
+Code + Route Extraction: Parse repository to extract endpoints, method signatures, DTOs.
+
+Runtime Observability: Ingest traces (OpenTelemetry) to capture example payloads and invocation patterns.
+
+NLP Synthesis: Use an LLM (fine-tuned) to synthesize human-readable descriptions for endpoints, expected inputs/outputs, error cases, and performance considerations.
+
+Automated Examples & Tests: Create ready-to-run example requests and unit test skeletons.
+
+CI Integration: On push, regenerate docs; if interface changes, produce a diff/PR to docs repo for reviewer acceptance.
+
+Impact
+
+Reduces documentation drift.
+
+Speeds onboarding and manual integration tests.
+
+Improves SLA adherence by surfacing runtime-driven examples.
+
+Saves developer time and increases product quality.
